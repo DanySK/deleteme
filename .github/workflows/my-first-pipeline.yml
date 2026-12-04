@@ -9,11 +9,12 @@ jobs:
   build:
     strategy:
       matrix:
-        os: [ubuntu-24.04, macos-14, windows-2022, windows-2025, ubuntu-slim, windows-11-arm]
+        os: [ubuntu-24.04, macos-26, windows-2022, windows-2025, windows-11-arm]
         java: [25, 26, 27]
         exclude:
           - os: windows-11-arm
             java: 27
+      fail-fast: false
     runs-on: ${{ matrix.os }}
     outputs:
       dice-result: ${{ steps.random.outputs.dice }}
