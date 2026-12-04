@@ -1,0 +1,12 @@
+name: Fun in SPE
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: ./gradlew build
