@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    outputs:
+      dice-result: ${{ steps.random.outputs.dice }}
     steps:
       # Borked
 #      - run git clone --depth=1 https://github.com/${{ github.repository }}.git .
@@ -16,10 +18,20 @@ jobs:
           fetch-depth: 0
           submodules: true
           fetch-tags: true
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
       - name: Throw a random number
         id: random
         run: ruby -e 'puts "dice=#{rand(1..6)}"' >> "$GITHUB_OUTPUT"
       - if: steps.random.outputs.dice > 2
         name: We run if ${{ steps.random.outputs.dice }} is larger than 2
         run: ./gradlew build
-
+  have-a-party:
+    runs-on: ubuntu-latest
+    needs:
+      - build
+    if: always() && needs.build.outputs.dice-result > 2
+    steps:
+      - run: echo woo-hoo
