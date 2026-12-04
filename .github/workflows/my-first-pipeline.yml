@@ -10,6 +10,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       # Borked
-#      - run git clone https://github.com/${{ github.repository }}.git .
+#      - run git clone --depth=1 https://github.com/${{ github.repository }}.git .
       - uses: actions/checkout@v7.0.1
-      - run: ./gradlew build
+        with:
+          fetch-depth: 0
+          submodules: true
+          fetch-tags: true
+      - name: Throw a random number
+        id: random
+        run: ruby -e 'puts "dice=#{rand(1..6)}"' >> "$GITHUB_OUTPUT"
+      - if: steps.random.outputs.dice > 2
+        name: We run if ${{ steps.random.outputs.dice }} is larger than 2
+        run: ./gradlew build
+
